@@ -1,0 +1,6 @@
+{
+  "name": "Gooneymart Silicon Sdn Bhd · 天翁硅坊",
+  "description": "Semiconductor IP & Software Co-Design from Sabah, Malaysia. Featuring the Albatross Xzxt flagship IP, gooney-emu, gooney-ringzero, design validation, and enterprise SLA services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
