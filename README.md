@@ -59,66 +59,19 @@ The dev server starts on port `3000`.
 
 ## Deploying to GitHub Pages
 
-### 1. User / Organization Site or Custom Domain
+This repository includes a ready-to-use GitHub Actions workflow at **`.github/workflows/deploy.yml`**.
 
-If deploying to `https://gooneymart.github.io/` or a custom domain, the root path (`/`) works directly with the current Vite configuration.
+1. Push the repository to GitHub (on `main` or `master`).
+2. Open **Settings → Pages → Build and deployment**.
+3. Set **Source** to **GitHub Actions**.
+4. Push a commit (or manually trigger **Actions → Deploy Vite site to GitHub Pages → Run workflow**).
 
-### 2. Project Subpath (`https://<user>.github.io/<repo>/`)
+### How it works
 
-If deploying under a repository subpath:
-
-1. Set `base: '/<repo-name>/'` in `vite.config.ts`.
-2. Note that `src/components/HeroSection.tsx`, `AlbatrossSection.tsx`, and `ServicesSlaSection.tsx` reference `.jpg` images via root-relative `/src/assets/images/...` paths (whereas `logo.png` already uses an ES module import). Convert those `.jpg` paths to ES module imports so Vite rewrites them cleanly for the subpath.
-
-### 3. GitHub Actions Workflow Example
-
-Create `.github/workflows/deploy.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-Then enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in your repository.
+- Uses **Node.js 22** and installs dependencies with `npm ci` when `package-lock.json` is present, or falls back to `npm install` when using `bun.lock` only.
+- Runs `npm run lint` (`tsc --noEmit`) before building.
+- Reads the target Pages path from `actions/configure-pages@v5` and passes it as `VITE_BASE` into `vite.config.ts`, so both root sites (`https://gooneymart.github.io/` / custom domain) and project subpaths (`https://<user>.github.io/<repo>/`) work automatically.
+- All images (including `logo.png` and the four `.jpg` visuals) use ES module imports so Vite bundles them cleanly with the active `base` path.
 
 ---
 

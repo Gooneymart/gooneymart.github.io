@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Globe } from 'lucide-react';
 import { Language, SiteCopy } from '../data/bilingualContent';
 import { SafeImage } from './SafeImage';
+import heroSiliconImg from '../assets/images/hero_albatross_silicon_1796386427417.jpg';
 
 interface HeroSectionProps {
   copy: SiteCopy;
@@ -93,7 +94,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-6">
             <figure className="relative h-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#141715]">
               <SafeImage
-                src="/src/assets/images/hero_albatross_silicon_1796386427417.jpg"
+                src={heroSiliconImg}
                 alt="Albatross Xzxt silicon die mounted on ceramic substrate with copper wire bonds"
                 fallbackTitle="Albatross Xzxt Silicon Die"
                 fallbackSubtitle="Gooneymart Silicon Sdn Bhd · 天翁硅坊"

@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, Layers, ShieldCheck, AlertCircle } from 'lucide-react';
 import { SiteCopy } from '../data/bilingualContent';
 import { SafeImage } from './SafeImage';
+import sabahLabImg from '../assets/images/sabah_design_lab_1796386429175.jpg';
+import fpgaBenchImg from '../assets/images/validation_fpga_bench_1796386430361.jpg';
 
 interface ServicesSlaSectionProps {
   copy: SiteCopy;
@@ -130,7 +132,7 @@ export const ServicesSlaSection: React.FC<ServicesSlaSectionProps> = ({
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           <figure className="overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF8]">
             <SafeImage
-              src="/src/assets/images/sabah_design_lab_1796386429175.jpg"
+              src={sabahLabImg}
               alt="Engineers working on FPGA verification bench at Gooneymart Silicon laboratory in Kota Kinabalu, Sabah"
               fallbackTitle="Sabah Engineering Lab"
               fallbackSubtitle="Kota Kinabalu, Malaysia"
@@ -143,7 +145,7 @@ export const ServicesSlaSection: React.FC<ServicesSlaSectionProps> = ({
 
           <figure className="overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF8]">
             <SafeImage
-              src="/src/assets/images/validation_fpga_bench_1796386430361.jpg"
+              src={fpgaBenchImg}
               alt="High-density FPGA silicon design validation bench with RF coaxial probes"
               fallbackTitle="FPGA Validation Station"
               fallbackSubtitle="RTL-to-FPGA Prototyping"

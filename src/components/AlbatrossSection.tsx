@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Layers } from 'lucide-react';
 import { SiteCopy } from '../data/bilingualContent';
 import { SafeImage } from './SafeImage';
+import albatrossDieImg from '../assets/images/albatross_die_architecture_1796386428069.jpg';
 
 interface AlbatrossSectionProps {
   copy: SiteCopy;
@@ -43,7 +44,7 @@ export const AlbatrossSection: React.FC<AlbatrossSectionProps> = ({ copy }) => {
           <div className="flex flex-col gap-6 lg:col-span-5">
             <figure className="overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#F4F3EF]">
               <SafeImage
-                src="/src/assets/images/albatross_die_architecture_1796386428069.jpg"
+                src={albatrossDieImg}
                 alt="Conceptual architectural visualization of modular Albatross Xzxt processor IP integration"
                 fallbackTitle="Albatross Xzxt IP Architecture"
                 fallbackSubtitle="TRL 4 RTL & Co-Design"
