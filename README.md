@@ -68,7 +68,7 @@ This repository includes a ready-to-use GitHub Actions workflow at **`.github/wo
 
 ### How it works
 
-- Uses **Node.js 22** and installs dependencies with `npm ci` when `package-lock.json` is present, or falls back to `npm install` when using `bun.lock` only.
+- Uses **Node.js 22** and installs from `bun.lock` via **Bun** (`oven-sh/setup-bun@v2` + `bun install --frozen-lockfile`), falling back to `npm ci` (if `package-lock.json` is added) or `npm install --legacy-peer-deps`.
 - Runs `npm run lint` (`tsc --noEmit`) before building.
 - Reads the target Pages path from `actions/configure-pages@v5` and passes it as `VITE_BASE` into `vite.config.ts`, so both root sites (`https://gooneymart.github.io/` / custom domain) and project subpaths (`https://<user>.github.io/<repo>/`) work automatically.
 - All images (including `logo.png` and the four `.jpg` visuals) use ES module imports so Vite bundles them cleanly with the active `base` path.
